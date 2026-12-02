@@ -1,47 +1,62 @@
-# Gala de Graduación Senior Class - Denham School
+# Gala de Graduación 2026
 
-Buscador estático para consultar la mesa asignada desde el teléfono, sin iniciar sesión. Usa HTML, CSS, JavaScript y un archivo JSON. La página muestra el logo del colegio junto al título y la foto del curso debajo del buscador.
+Buscador estático para consultar asignaciones de mesa desde el teléfono. Usa HTML, CSS y JavaScript. El navegador carga las asignaciones desde `docs/data/invitados.json` y realiza la búsqueda sin distinguir tildes ni mayúsculas.
 
-## Estructura
-
-| Archivo | Contenido |
+| Ruta | Contenido |
 |---|---|
 | `docs/index.html` | Página de inicio y formulario de búsqueda |
-| `docs/css/estilos.css` | Diseño adaptable en negro y dorado |
-| `docs/js/buscador.js` | Búsqueda instantánea por nombre o apellido, sin distinguir tildes ni mayúsculas |
-| `docs/data/invitados.json` | Distribución final de 122 asignaciones en 9 mesas |
-| `docs/images/denhamschool.png` | Logo del colegio |
-| `docs/images/FOTO_CURSO.webp` | Foto optimizada para la página |
-| `docs/images/FOTO_CURSO.JPG` | Foto original y alternativa para navegadores sin WebP |
-| `docs/fonts/` | Cormorant Garamond e Inter con sus licencias |
+| `docs/css/estilos.css` | Estilos de la página |
+| `docs/js/buscador.js` | Carga de los datos y búsqueda |
+| `docs/data/invitados.json` | Asignaciones de mesa |
+| `docs/images/` y `docs/fonts/` | Imágenes y fuentes del sitio |
+| `docs/.nojekyll` | Indica a GitHub Pages que sirva los archivos estáticos directamente |
 
-## Probar en local
+## Despliegue local
 
-Inicia el servidor desde la raíz del proyecto.
+Desde la raíz del proyecto, inicia el servidor de Python 3.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Abre http://127.0.0.1:8000/. El navegador carga el JSON por HTTP.
+Abre [el buscador local](http://127.0.0.1:8000/). El servidor permite que el navegador cargue el JSON por HTTP. Durante el despliegue local se verificó que tanto la página como `/data/invitados.json` respondieran con HTTP 200.
 
-El buscador actualiza los resultados automáticamente desde dos caracteres. Enter ejecuta la consulta de inmediato. Con una coincidencia se destaca la mesa asignada. Si hay más de seis, se muestran las primeras seis y se indica el total para que el invitado pueda precisar su búsqueda.
+Para probar el buscador, escribe un nombre conocido del listado y verifica su mesa. Repite la consulta con otras mayúsculas o sin tildes y prueba una cadena que no aparezca en el listado para comprobar el mensaje sin resultados. Detén el servidor con `Ctrl+C`.
+
+## Repositorio en GitHub
+
+El commit inicial `874fc65` («Agrega sitio de la gala de graduación 2026») figura en `origin/master`. El remoto `origin` apunta al [repositorio fjoyaneder/gala-graduacion-2026](https://github.com/fjoyaneder/gala-graduacion-2026).
+
+La identidad de Git se configuró con alcance local para los próximos commits. Si trabajas desde otro clon, puedes configurarla en ese repositorio con tus datos.
+
+```sh
+git config --local user.name "Tu nombre"
+git config --local user.email "tu-correo@ejemplo.com"
+git var GIT_AUTHOR_IDENT
+```
+
+Para subir una actualización desde la rama `master`, prepara los archivos que quieras incluir con `git add`, revisa el contenido con `git diff --cached` y crea el commit. Después ejecuta:
+
+```sh
+git push origin master
+```
+
+## Publicación en GitHub Pages
+
+1. Revisa los archivos que se pueden publicar antes de activar Pages. La planilla Excel original está versionada bajo `docs/data/`, que forma parte de la carpeta de publicación. Si debe mantenerse privada, retírala de esa carpeta antes de desplegar y revisa su presencia en el historial. Confirma con la organización qué nombres e imágenes pueden publicarse.
+2. En **Settings → Pages → Build and deployment**, selecciona **Deploy from a branch**.
+3. Selecciona la rama `master` y la carpeta `/docs`, y pulsa **Save**. Pages actualizará el sitio cuando lleguen cambios a esa rama.
+4. Revisa el despliegue en **Actions**. Cuando termine, abre la dirección indicada en **Settings → Pages** y habilita **Enforce HTTPS** cuando esté disponible.
+
+La URL esperada es [fjoyaneder.github.io/gala-graduacion-2026](https://fjoyaneder.github.io/gala-graduacion-2026/). Usa la dirección que muestre GitHub Pages para generar el QR. Antes de imprimirlo, escanéalo desde un teléfono con datos móviles y verifica que el buscador abra y muestre las mesas correctas.
+
+Consulta la [guía de GitHub para configurar el origen de publicación](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 ## Actualizar las mesas
 
-La distribución actual proviene de la hoja **Final** de `LISTA DE PERSONAS POR MESA-GALA DENHAM SCHOOL..xlsx`.
+1. Guarda la planilla original fuera del repositorio como archivo de trabajo.
+2. Cuando la organización apruebe la publicación de los nombres, actualiza `docs/data/invitados.json` con un registro por asignación. Cada registro contiene `nombre` como texto y `mesa` como entero positivo.
+3. Verifica las mesas contra el plano y revisa los duplicados. Conserva los homónimos que tengan asignaciones distintas.
+4. Prueba el listado en local, sube el cambio a GitHub y comprueba el sitio una vez que termine el despliegue de Pages.
 
-1. Si cambia la distribución, actualiza `docs/data/invitados.json` a partir de esa hoja.
-2. Usa un registro por asignación. Combina nombre y apellido en `nombre` y guarda `mesa` como entero positivo. Deja las notas internas en la planilla.
-3. Verifica las mesas contra la planilla y revisa los duplicados. Si un nombre figura en dos mesas, confirma ambas asignaciones con la organización antes de cambiar el listado.
-
-El JSON completo será público y descargable. Incluye únicamente los nombres que los invitados necesitan reconocer y sus mesas. El buscador procesa las consultas en el navegador. Después del evento, retirar el archivo del sitio limita su exposición futura, aunque el historial de Git y las copias descargadas pueden conservarlo.
-
-## Publicar y preparar el QR
-
-Antes de subir el proyecto, guarda el Excel original fuera del repositorio. Actualmente está en `docs/data/`. Confirma con la organización que el listado y la foto del curso se pueden publicar.
-
-1. Sube el proyecto a la rama `main` de un repositorio público llamado `gala-graduacion-2026`.
-2. En **Settings → Pages**, selecciona **Deploy from a branch**, rama `main` y carpeta `/docs`.
-3. Habilita **Enforce HTTPS** y abre la URL que muestra Pages. Normalmente será `https://<cuenta>.github.io/gala-graduacion-2026/`.
-4. Genera un QR que apunte a esa URL. Escanéalo desde un teléfono con datos móviles y verifica que abra el buscador y muestre las mesas correctas antes de imprimirlo.
+El JSON completo será público y descargable al publicar el sitio. Incluye únicamente los nombres que los invitados necesitan reconocer y sus mesas. Después del evento, retirar el archivo del sitio limita su exposición futura, aunque el historial de Git y las copias descargadas pueden conservarlo.
