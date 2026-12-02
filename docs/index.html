@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0C0C0E">
+  <title>Gala de Graduación 2026 · Denham School</title>
+  <link rel="stylesheet" href="./css/estilos.css">
+  <script src="./js/buscador.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="encabezado">
+      <img class="logo-colegio" src="./images/denhamschool.png" alt="" width="300" height="300">
+      <p class="senior">Senior Class</p>
+      <h1>Gala de Graduación</h1>
+      <p class="generacion">Denham School <span aria-hidden="true">·</span> 2026</p>
+    </header>
+
+    <section class="buscador" aria-labelledby="titulo-buscador">
+      <h2 id="titulo-buscador">Encuentra tu mesa</h2>
+      <form id="busqueda" role="search" autocomplete="off">
+        <label for="nombre">Nombre o apellido</label>
+        <div class="control">
+          <span class="lupa" aria-hidden="true"></span>
+          <input id="nombre" type="search" placeholder="Ej. María González"
+                 enterkeyhint="search" aria-describedby="estado" disabled>
+          <button id="limpiar" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
+        </div>
+      </form>
+      <p id="estado" role="status" aria-atomic="true">Cargando invitados…</p>
+      <ul id="resultados" class="resultados" role="list" hidden></ul>
+      <div id="confirmacion" class="confirmacion" hidden>
+        <span class="marca" aria-hidden="true">✓</span>
+        <h3>¡Te encontramos!</h3>
+        <p id="invitado-confirmado"></p>
+        <p class="mesa-confirmada"><span>Mesa</span><strong id="mesa-confirmada"></strong></p>
+        <p>¡Disfruta esta gran noche!</p>
+        <button id="otra-busqueda" type="button">Realizar otra búsqueda</button>
+      </div>
+      <noscript>
+        <style>#busqueda, #estado { display: none; }</style>
+        <p>Activa JavaScript para consultar tu mesa.</p>
+      </noscript>
+    </section>
+
+    <figure class="foto-curso">
+      <picture>
+        <source srcset="./images/FOTO_CURSO.webp" type="image/webp">
+        <img src="./images/FOTO_CURSO.JPG" alt="Foto del curso Senior Class de Denham School"
+             width="1500" height="1000" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>
+        <strong>Senior Class 2026</strong>
+        <span>El final de una etapa, el comienzo de una nueva historia.</span>
+      </figcaption>
+    </figure>
+  </main>
+
+  <footer>Denham School · Generación 2026</footer>
+</body>
+</html>

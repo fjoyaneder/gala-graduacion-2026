@@ -1,0 +1,490 @@
+[
+  {
+    "nombre": "Moises Soto",
+    "mesa": 1
+  },
+  {
+    "nombre": "Cristóbal Soto",
+    "mesa": 1
+  },
+  {
+    "nombre": "Claudia Madrid",
+    "mesa": 1
+  },
+  {
+    "nombre": "Cinthia Vergara",
+    "mesa": 1
+  },
+  {
+    "nombre": "Javier Fuentes",
+    "mesa": 1
+  },
+  {
+    "nombre": "Rafael Capó",
+    "mesa": 1
+  },
+  {
+    "nombre": "Daphne Arteaga",
+    "mesa": 1
+  },
+  {
+    "nombre": "Jennifer Cedeño",
+    "mesa": 1
+  },
+  {
+    "nombre": "Carolina San Martín",
+    "mesa": 1
+  },
+  {
+    "nombre": "Francisco San Martín",
+    "mesa": 1
+  },
+  {
+    "nombre": "Eliana Gomez",
+    "mesa": 1
+  },
+  {
+    "nombre": "Marcelo Perez",
+    "mesa": 1
+  },
+  {
+    "nombre": "Macarena Leon",
+    "mesa": 2
+  },
+  {
+    "nombre": "Rodrigo Montiel",
+    "mesa": 2
+  },
+  {
+    "nombre": "Fernando Molina",
+    "mesa": 2
+  },
+  {
+    "nombre": "Magdalena Cáceres",
+    "mesa": 2
+  },
+  {
+    "nombre": "Emilia Fuentealba",
+    "mesa": 2
+  },
+  {
+    "nombre": "Reinaldo Avendaño",
+    "mesa": 2
+  },
+  {
+    "nombre": "Priscila Cronoro",
+    "mesa": 2
+  },
+  {
+    "nombre": "Francisco Oyaneder",
+    "mesa": 2
+  },
+  {
+    "nombre": "Cristian Echeverria",
+    "mesa": 2
+  },
+  {
+    "nombre": "Ingrid Andrea Acosta Meza",
+    "mesa": 2
+  },
+  {
+    "nombre": "Roberto Bustos",
+    "mesa": 3
+  },
+  {
+    "nombre": "Leticia Cereceda",
+    "mesa": 3
+  },
+  {
+    "nombre": "Tiare Allende Bravo",
+    "mesa": 3
+  },
+  {
+    "nombre": "Gina Abarca",
+    "mesa": 3
+  },
+  {
+    "nombre": "Katherine Morales",
+    "mesa": 3
+  },
+  {
+    "nombre": "Karen Medina",
+    "mesa": 3
+  },
+  {
+    "nombre": "Catalina Cifras",
+    "mesa": 4
+  },
+  {
+    "nombre": "Carlos Fuentes",
+    "mesa": 4
+  },
+  {
+    "nombre": "Juan Hernández",
+    "mesa": 4
+  },
+  {
+    "nombre": "Mariela Fuentes",
+    "mesa": 4
+  },
+  {
+    "nombre": "Mario Mendoza",
+    "mesa": 4
+  },
+  {
+    "nombre": "María Teresa Fuentes",
+    "mesa": 4
+  },
+  {
+    "nombre": "Maria Patricia Realpe Medranda",
+    "mesa": 4
+  },
+  {
+    "nombre": "Claudio Peñaloza",
+    "mesa": 4
+  },
+  {
+    "nombre": "Christian Martinez",
+    "mesa": 4
+  },
+  {
+    "nombre": "Cristina Navarrete",
+    "mesa": 4
+  },
+  {
+    "nombre": "Ricardo Escalante",
+    "mesa": 4
+  },
+  {
+    "nombre": "Isabel Ibarra",
+    "mesa": 4
+  },
+  {
+    "nombre": "Paola Sequeira",
+    "mesa": 5
+  },
+  {
+    "nombre": "Rene Veas",
+    "mesa": 5
+  },
+  {
+    "nombre": "Nathaly Bravo",
+    "mesa": 5
+  },
+  {
+    "nombre": "Robinson Ramirez",
+    "mesa": 5
+  },
+  {
+    "nombre": "Marlene Gutiérrez",
+    "mesa": 5
+  },
+  {
+    "nombre": "Paulo Gajardo",
+    "mesa": 5
+  },
+  {
+    "nombre": "Constanza Muñoz",
+    "mesa": 5
+  },
+  {
+    "nombre": "Daniel Aguayo",
+    "mesa": 5
+  },
+  {
+    "nombre": "Gloria Urzúa",
+    "mesa": 5
+  },
+  {
+    "nombre": "Carlos Sabattini",
+    "mesa": 5
+  },
+  {
+    "nombre": "Joaquín Reyes",
+    "mesa": 5
+  },
+  {
+    "nombre": "Adrea Nilo",
+    "mesa": 5
+  },
+  {
+    "nombre": "Paola Soto",
+    "mesa": 6
+  },
+  {
+    "nombre": "Luis Valenzuela",
+    "mesa": 6
+  },
+  {
+    "nombre": "Carolina Hidalgo",
+    "mesa": 6
+  },
+  {
+    "nombre": "Ignacio Gallardo",
+    "mesa": 6
+  },
+  {
+    "nombre": "Ana Maria Maraboli Moya",
+    "mesa": 6
+  },
+  {
+    "nombre": "Maria Paz Reyes Maraboli",
+    "mesa": 6
+  },
+  {
+    "nombre": "Joel Reyes Villena",
+    "mesa": 6
+  },
+  {
+    "nombre": "Alejandra Salgado",
+    "mesa": 6
+  },
+  {
+    "nombre": "Daniel Zuloaga",
+    "mesa": 6
+  },
+  {
+    "nombre": "Ruth Aguiar",
+    "mesa": 7
+  },
+  {
+    "nombre": "Manuel Ortega",
+    "mesa": 7
+  },
+  {
+    "nombre": "Jenny Martinez",
+    "mesa": 7
+  },
+  {
+    "nombre": "Sofia Viveros",
+    "mesa": 7
+  },
+  {
+    "nombre": "Lorena Leiva",
+    "mesa": 7
+  },
+  {
+    "nombre": "Carolina Tapia",
+    "mesa": 7
+  },
+  {
+    "nombre": "Cristian Navarro Fuentes",
+    "mesa": 7
+  },
+  {
+    "nombre": "Amanda Navarro Tapia",
+    "mesa": 7
+  },
+  {
+    "nombre": "Jocelyne Gatica",
+    "mesa": 7
+  },
+  {
+    "nombre": "Christian Argandoña",
+    "mesa": 7
+  },
+  {
+    "nombre": "Morelia del pilar Miranda",
+    "mesa": 7
+  },
+  {
+    "nombre": "José Miguel Espinoza",
+    "mesa": 7
+  },
+  {
+    "nombre": "Victor Morales",
+    "mesa": 8
+  },
+  {
+    "nombre": "Miriam Del Carmen Ortuzar",
+    "mesa": 8
+  },
+  {
+    "nombre": "Matias Godoy",
+    "mesa": 8
+  },
+  {
+    "nombre": "Brenda Latorre",
+    "mesa": 8
+  },
+  {
+    "nombre": "Pablo Alarcon",
+    "mesa": 8
+  },
+  {
+    "nombre": "Roxana Sanhueza",
+    "mesa": 8
+  },
+  {
+    "nombre": "Gladys Rebolledo lara",
+    "mesa": 8
+  },
+  {
+    "nombre": "Silvia Lara troncoso",
+    "mesa": 8
+  },
+  {
+    "nombre": "Hady Zabib rebolledo",
+    "mesa": 8
+  },
+  {
+    "nombre": "Estefania Muñoz",
+    "mesa": 8
+  },
+  {
+    "nombre": "Sebastian Lecaros",
+    "mesa": 8
+  },
+  {
+    "nombre": "Mateo Lecaros",
+    "mesa": 8
+  },
+  {
+    "nombre": "Sofia Alvear",
+    "mesa": 9
+  },
+  {
+    "nombre": "Josefa Fuentes",
+    "mesa": 9
+  },
+  {
+    "nombre": "Maximiliano Argandoña",
+    "mesa": 9
+  },
+  {
+    "nombre": "Emilia Navarro",
+    "mesa": 9
+  },
+  {
+    "nombre": "Carolina Capó",
+    "mesa": 9
+  },
+  {
+    "nombre": "Isidora Reyes",
+    "mesa": 9
+  },
+  {
+    "nombre": "Tiffany San Martín",
+    "mesa": 9
+  },
+  {
+    "nombre": "Rocio Gomez",
+    "mesa": 9
+  },
+  {
+    "nombre": "Isidora Ortega",
+    "mesa": 9
+  },
+  {
+    "nombre": "Ignacia Martinez",
+    "mesa": 9
+  },
+  {
+    "nombre": "Julian Espinoza",
+    "mesa": 9
+  },
+  {
+    "nombre": "Constanza Soto",
+    "mesa": 9
+  },
+  {
+    "nombre": "Martín Gallardo",
+    "mesa": 9
+  },
+  {
+    "nombre": "Martín Zuloaga",
+    "mesa": 9
+  },
+  {
+    "nombre": "Victor Morales",
+    "mesa": 9
+  },
+  {
+    "nombre": "Lucas Montiel",
+    "mesa": 9
+  },
+  {
+    "nombre": "Antonia Guerrero",
+    "mesa": 9
+  },
+  {
+    "nombre": "Agustina Avendaño",
+    "mesa": 9
+  },
+  {
+    "nombre": "Logan Oyaneder",
+    "mesa": 9
+  },
+  {
+    "nombre": "Tomás Valenzuela",
+    "mesa": 9
+  },
+  {
+    "nombre": "Sofia Flores",
+    "mesa": 9
+  },
+  {
+    "nombre": "Tomás Uribe",
+    "mesa": 9
+  },
+  {
+    "nombre": "Bruno Tronci",
+    "mesa": 9
+  },
+  {
+    "nombre": "Gianella Tronci",
+    "mesa": 9
+  },
+  {
+    "nombre": "Isabella Tronci",
+    "mesa": 9
+  },
+  {
+    "nombre": "Sebastian Viveros",
+    "mesa": 9
+  },
+  {
+    "nombre": "Josefa Peña",
+    "mesa": 9
+  },
+  {
+    "nombre": "Rocio Peñaloza",
+    "mesa": 9
+  },
+  {
+    "nombre": "Carla Mendoza",
+    "mesa": 9
+  },
+  {
+    "nombre": "Benjamin Bustos",
+    "mesa": 9
+  },
+  {
+    "nombre": "Alonso Veas",
+    "mesa": 9
+  },
+  {
+    "nombre": "Sofia Meza",
+    "mesa": 9
+  },
+  {
+    "nombre": "Lucas Gajardo",
+    "mesa": 9
+  },
+  {
+    "nombre": "Diego Ramirez",
+    "mesa": 9
+  },
+  {
+    "nombre": "Emilia Escalante",
+    "mesa": 9
+  },
+  {
+    "nombre": "Catalina Alarcon",
+    "mesa": 9
+  },
+  {
+    "nombre": "Sofia Lecaros",
+    "mesa": 9
+  }
+]
