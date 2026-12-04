@@ -98,6 +98,10 @@
 #recuerdos-validacion { color: var(--dorado-luminoso); }
 #recuerdos-validacion:empty { margin: 0; }
 
+@media (width < 42rem) {
+  .recuerdos .recuerdos-etiqueta { text-align: left; }
+}
+
 @media (min-width: 42rem) {
   #recuerdos-dialogo { width: min(36rem, calc(100% - 2rem)); margin: auto; border-radius: 1rem; }
   .recuerdos-panel { padding: 1.5rem; }
