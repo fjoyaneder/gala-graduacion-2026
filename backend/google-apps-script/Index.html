@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <base target="_top">
+  <?!= include_("Styles") ?>
+</head>
+<body>
+  <main data-rules="<?= rules ?>">
+    <header>
+      <? if (home) { ?>
+        <img class="crest" src="<?= home + 'images/denhamschool.png' ?>" width="64" height="64" alt="Denham School">
+      <? } ?>
+      <p class="eyebrow">Digital Memories</p>
+      <h1>Comparte tus recuerdos</h1>
+    </header>
+    <? if (open) { ?>
+      <form id="selection">
+        <div class="controls">
+          <label class="picker">Tomar fotografía
+            <input type="file" id="camera" accept="image/*" capture="environment">
+          </label>
+          <label class="picker">Seleccionar archivos
+            <input type="file" id="files" multiple>
+          </label>
+        </div>
+        <p id="limits" class="muted"></p>
+        <p id="validation" role="alert"></p>
+        <ul id="queue" aria-label="Archivos seleccionados"></ul>
+        <p id="total"></p>
+        <label for="access">Código de acceso al evento</label>
+        <input id="access" type="password" required maxlength="128" autocomplete="off" spellcheck="false">
+        <label class="consent">
+          <input id="consent" type="checkbox" required>
+          <span>Comparte únicamente fotografías y videos que tengas autorización para compartir. Los archivos serán almacenados de forma privada por los organizadores para conservar los recuerdos de nuestra gala.</span>
+        </label>
+        <progress id="progress" aria-label="Archivos almacenados" hidden></progress>
+        <p id="status" role="status"></p>
+        <button id="submit" class="primary" disabled>Compartir recuerdos</button>
+      </form>
+      <section id="success" hidden>
+        <h2 tabindex="-1">¡Gracias por compartir tus recuerdos!</h2>
+        <p>Ahora eres parte de una historia que recordaremos para siempre.</p>
+        <p>Senior Class 2026.</p>
+        <button id="again" type="button" class="primary">Compartir más recuerdos</button>
+      </section>
+      <noscript><p>Activa JavaScript para compartir tus recuerdos.</p></noscript>
+    <? } else { ?>
+      <p role="status">La recepción de recuerdos está cerrada.</p>
+    <? } ?>
+    <? if (home) { ?>
+      <a class="home" href="<?= home ?>">Volver al inicio</a>
+    <? } ?>
+  </main>
+  <? if (open) { ?>
+    <form id="transport" hidden>
+      <input name="media" type="file">
+      <input name="code" type="hidden">
+      <input name="uploadId" type="hidden">
+      <input name="ticket" type="hidden">
+      <input name="consent" type="hidden">
+    </form>
+    <?!= include_("Scripts") ?>
+  <? } ?>
+</body>
+</html>

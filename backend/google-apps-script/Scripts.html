@@ -1,0 +1,313 @@
+<script>
+"use strict";
+
+const get = id => document.getElementById(id);
+const rules = JSON.parse(document.querySelector("main").dataset.rules);
+const selection = get("selection");
+const transport = get("transport");
+const files = get("files");
+const camera = get("camera");
+const access = get("access");
+const consent = get("consent");
+const submit = get("submit");
+const progress = get("progress");
+const status = get("status");
+const queue = get("queue");
+const items = [];
+const mb = 1_000_000;
+const number = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 1 });
+const sizeLabel = size => size >= mb ? number.format(size / mb) + " MB" : Math.ceil(size / 1000) + " KB";
+const messages = {
+  CLOSED: "La recepción de recuerdos está cerrada.",
+  CODE: "El código de acceso es incorrecto.",
+  RATE: "El servicio está ocupado. Espera un minuto y vuelve a intentar.",
+  FULL: "El espacio de almacenamiento se ha agotado.",
+  SIZE: "El tamaño del archivo supera el límite o cambió durante el envío.",
+  FORMAT: "El formato del archivo no es compatible.",
+  CONFIG: "La recepción no está disponible en este momento.",
+  RETRY: "No pudimos confirmar el envío. Puedes reintentar con la misma selección."
+};
+let busy = false;
+let closed = false;
+
+files.accept = Object.keys(rules.formats).map(extension => "." + extension).join(",");
+get("limits").textContent = `Hasta ${rules.photos} fotos de ${rules.photoMB} MB y ${rules.videos} videos de ${rules.videoMB} MB.`;
+transport.addEventListener("submit", event => event.preventDefault());
+
+function update() {
+  const stored = items.filter(item => item.done).length;
+  const total = items.reduce((sum, item) => sum + item.file.size, 0);
+  get("total").textContent = `${items.length} archivo(s) · ${sizeLabel(total)} en total`;
+  progress.max = items.length || 1;
+  progress.value = stored;
+  files.disabled = camera.disabled = access.disabled = consent.disabled = busy || closed;
+  submit.disabled = busy || closed || !items.some(item => !item.done && !item.invalid);
+  submit.textContent = items.some(item => item.failed && !item.done && !item.invalid) ? "Reintentar pendientes" : "Compartir recuerdos";
+  for (const item of items) item.remove.disabled = busy;
+}
+
+function release(item) {
+  if (item.preview) {
+    URL.revokeObjectURL(item.preview);
+    item.preview = null;
+  }
+}
+
+function add(file, category) {
+  const row = document.createElement("li");
+  const detail = document.createElement("div");
+  const name = document.createElement("span");
+  const label = document.createElement("small");
+  const remove = document.createElement("button");
+  const item = { file, category, label, remove, id: crypto.randomUUID() };
+  if (category === "photo") {
+    const preview = document.createElement("img");
+    item.preview = URL.createObjectURL(file);
+    preview.alt = "";
+    preview.addEventListener("error", () => {
+      preview.remove();
+      release(item);
+    }, { once: true });
+    preview.src = item.preview;
+    row.append(preview);
+  }
+  name.textContent = file.name;
+  detail.append(name, label);
+  remove.type = "button";
+  remove.textContent = "Quitar";
+  remove.setAttribute("aria-label", "Quitar " + file.name);
+  remove.addEventListener("click", () => {
+    release(item);
+    items.splice(items.indexOf(item), 1);
+    row.remove();
+    update();
+    files.focus();
+  });
+  row.append(detail, remove);
+  queue.append(row);
+  items.push(item);
+  mark(item, "Pendiente");
+}
+
+function mark(item, text) {
+  const type = item.category === "photo" ? "Foto" : "Video";
+  item.label.textContent = `${type} · ${sizeLabel(item.file.size)} · ${text}`;
+}
+
+function validate(file) {
+  const extension = file.name.toLowerCase().match(/\.([a-z0-9]+)$/)?.[1];
+  const format = rules.formats[extension];
+  if (!Object.prototype.hasOwnProperty.call(rules.formats, extension)) return ["", messages.FORMAT];
+  const [category, mime] = format;
+  const photo = category === "photo";
+  const aliases = {
+    heic: ["image/heic-sequence"],
+    heif: ["image/heif-sequence", "image/heic", "image/heic-sequence"],
+    mov: ["video/mov"]
+  };
+  if (file.type && file.type !== "application/octet-stream" &&
+      file.type !== mime && !(aliases[extension] || []).includes(file.type)) return ["", messages.FORMAT];
+  if (!file.size || file.size > (photo ? rules.photoMB : rules.videoMB) * mb) return ["", messages.SIZE];
+  if (items.filter(item => item.category === category).length >= (photo ? rules.photos : rules.videos)) {
+    return ["", "Se alcanzó el máximo para este tipo de archivo."];
+  }
+  if (items.some(item => item.file.name === file.name && item.file.size === file.size &&
+      item.file.lastModified === file.lastModified)) return ["", "El archivo ya está seleccionado."];
+  return [category, ""];
+}
+
+function select(event) {
+  const errors = [];
+  for (const file of event.target.files) {
+    const [category, error] = validate(file);
+    if (error) errors.push(file.name + " · " + error);
+    else add(file, category);
+  }
+  event.target.value = "";
+  get("validation").textContent = errors.join(" ");
+  update();
+}
+
+function logUpload(level, stage, item, details = {}) {
+  console[level]({
+    stage, correlationId: item.id, size: item.file.size,
+    mimeType: rules.formats[item.file.name.split(".").pop().toLowerCase()][1],
+    ...details
+  });
+}
+
+function rpc(method, payload, item) {
+  return new Promise(resolve => {
+    const started = performance.now();
+    const failure = code => {
+      logUpload("error", "RPC_FAILED", item, {
+        method, code, durationMs: Math.round(performance.now() - started)
+      });
+      resolve({ ok: false, code: "RETRY" });
+    };
+    try {
+      const runner = google.script.run
+        .withSuccessHandler(response => {
+          const valid = response?.ok === true
+            ? (method === "reserveUpload" ? typeof response.ticket === "string" && !!response.ticket
+              : response.stored === true)
+            : response?.ok === false && typeof response.code === "string";
+          if (!valid) {
+            failure("INVALID_RESPONSE");
+            return;
+          }
+          logUpload("debug", "FRONTEND_RESPONSE_RECEIVED", item, {
+            method, code: response.ok ? "OK" : response.code,
+            durationMs: Math.round(performance.now() - started)
+          });
+          resolve(response);
+        })
+        .withFailureHandler(() => failure("FAILURE_CALLBACK"));
+      logUpload("debug", "BACKEND_CALL_STARTED", item, { method });
+      if (method === "reserveUpload") runner.reserveUpload(payload);
+      else runner.uploadMemory(payload);
+    } catch (_) {
+      failure("INVOCATION_EXCEPTION");
+    }
+  });
+}
+
+async function transfer(item, code) {
+  try {
+    const data = new DataTransfer();
+    data.items.add(item.file);
+    const media = transport.elements.namedItem("media");
+    media.files = data.files;
+    if (media.files.length !== 1 || media.files[0].size !== item.file.size) {
+      throw new Error("File list does not match selection");
+    }
+    logUpload("debug", "PAYLOAD_CREATED", item, { transport: "form" });
+    if (!item.ticket) {
+      const reserved = await rpc("reserveUpload", {
+        uploadId: item.id, name: item.file.name, size: item.file.size, code, consent: true
+      }, item);
+      if (!reserved.ok) return reserved;
+      item.ticket = reserved.ticket;
+    }
+    transport.elements.namedItem("code").value = code;
+    transport.elements.namedItem("ticket").value = item.ticket;
+    transport.elements.namedItem("uploadId").value = item.id;
+    transport.elements.namedItem("consent").value = "yes";
+    return await rpc("uploadMemory", transport, item);
+  } catch (_) {
+    logUpload("error", "PAYLOAD_FAILED", item, { code: "FORM_PREPARATION_FAILED" });
+    return { ok: false, code: "RETRY" };
+  } finally {
+    transport.reset();
+  }
+}
+
+async function send() {
+  if (busy || closed || submit.disabled) return;
+  if (!window.DataTransfer || !globalThis.crypto?.randomUUID || !window.google?.script?.run) {
+    status.textContent = "Este navegador no puede realizar el envío. Prueba con Safari o Chrome actualizado.";
+    return;
+  }
+  const code = access.value;
+  busy = true;
+  update();
+  progress.hidden = false;
+  let stop;
+  let activeItem;
+  try {
+    for (const item of items.filter(item => !item.done && !item.invalid)) {
+      activeItem = item;
+      logUpload("info", "UPLOAD_STARTED", item);
+      mark(item, "Enviando");
+      status.textContent = "Enviando " + item.file.name + "…";
+      let result = await transfer(item, code);
+      if (["RETRY", "EXPIRED"].includes(result?.code)) {
+        if (result.code === "EXPIRED") item.ticket = null;
+        await new Promise(resolve => setTimeout(resolve, 1250));
+        result = await transfer(item, code);
+      }
+      if (result?.ok && result.stored === true) {
+        logUpload("info", "UPLOAD_CONFIRMED", item);
+        item.done = true;
+        item.remove.hidden = true;
+        mark(item, "Almacenado");
+        update();
+        continue;
+      }
+      const reason = result?.code || "RETRY";
+      logUpload("error", "UPLOAD_FAILED", item, { code: reason });
+      item.failed = true;
+      item.invalid = ["FORMAT", "SIZE"].includes(reason);
+      if (reason === "EXPIRED") item.ticket = null;
+      mark(item, messages[reason] || messages.RETRY);
+      if (!item.invalid) {
+        stop = reason;
+        break;
+      }
+    }
+  } catch (_) {
+    stop = "RETRY";
+    if (activeItem) {
+      activeItem.failed = true;
+      mark(activeItem, messages.RETRY);
+      logUpload("error", "UPLOAD_FAILED", activeItem, { code: "QUEUE_EXCEPTION" });
+    }
+  } finally {
+    busy = false;
+    if (stop === "CLOSED") closed = true;
+    update();
+  }
+  const stored = items.filter(item => item.done).length;
+  if (stored === items.length) {
+    selection.hidden = true;
+    get("success").hidden = false;
+    get("success").querySelector("h2").focus();
+    return;
+  }
+  const detail = stop ? messages[stop] || messages.RETRY : "Revisa o quita los archivos incompatibles.";
+  status.textContent = `${stored} de ${items.length} archivos almacenados. ${detail}`;
+  if (stop === "CODE") access.focus();
+}
+
+files.addEventListener("change", select);
+camera.addEventListener("change", select);
+selection.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!navigator.locks) {
+    await send();
+    return;
+  }
+  try {
+    await navigator.locks.request("eventflow-memories", { ifAvailable: true }, async lock => {
+      if (lock) await send();
+      else if (!busy) status.textContent = "Ya hay un envío en otra pestaña de este navegador.";
+    });
+  } catch (error) {
+    if (error.name === "SecurityError") await send();
+    else {
+      console.error({ stage: "UPLOAD_FAILED", code: "WEB_LOCKS_FAILED" });
+      status.textContent = messages.RETRY;
+    }
+  }
+});
+get("again").addEventListener("click", () => {
+  items.forEach(release);
+  items.length = 0;
+  queue.replaceChildren();
+  status.textContent = "";
+  get("validation").textContent = "";
+  consent.checked = false;
+  progress.hidden = get("success").hidden = true;
+  selection.hidden = false;
+  update();
+  files.focus();
+});
+window.addEventListener("pagehide", event => {
+  if (!event.persisted) items.forEach(release);
+});
+if (!window.DataTransfer || !globalThis.crypto?.randomUUID) {
+  closed = true;
+  status.textContent = "Este navegador no admite el selector de carga. Prueba con Safari o Chrome actualizado.";
+}
+update();
+</script>

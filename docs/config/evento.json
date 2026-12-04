@@ -1,0 +1,55 @@
+{
+  "eventId": "denham-gala-2026",
+  "features": {
+    "seating": true,
+    "memories": true,
+    "gallery": false
+  },
+  "storage": {
+    "provider": "google-apps-script",
+    "mode": "redirect",
+    "uploadUrl": "https://script.google.com/macros/s/AKfycbwhrRhYQP3Yzhow1fZNOLv27wyC7dymi-_fVXMuEKS4WuuAjGrwQOoDASjIJ3naLSRSeA/exec",
+    "allowedOrigins": [
+      "https://script.google.com"
+    ]
+  },
+  "uploads": {
+    "maxPhotos": 20,
+    "maxVideos": 3,
+    "maxPhotoSizeMB": 20,
+    "maxVideoSizeMB": 100,
+    "maxBatchSizeMB": 300,
+    "formats": {
+      "photos": {
+        "jpeg": [
+          "image/jpeg"
+        ],
+        "jpg": [
+          "image/jpeg"
+        ],
+        "png": [
+          "image/png"
+        ],
+        "webp": [
+          "image/webp"
+        ],
+        "heic": [
+          "image/heic",
+          "image/heic-sequence"
+        ],
+        "heif": [
+          "image/heif",
+          "image/heif-sequence"
+        ]
+      },
+      "videos": {
+        "mp4": [
+          "video/mp4"
+        ],
+        "mov": [
+          "video/quicktime"
+        ]
+      }
+    }
+  }
+}
