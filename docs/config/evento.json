@@ -5,6 +5,13 @@
     "memories": true,
     "gallery": false
   },
+  "experience": {
+    "smartGallery": {
+      "enabled": false,
+      "refreshIntervalSeconds": 45,
+      "pageSize": 24
+    }
+  },
   "storage": {
     "provider": "google-apps-script",
     "mode": "redirect",

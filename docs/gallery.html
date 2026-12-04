@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0C0C0E">
+  <title>Nuestra galería · Gala de Graduación 2026</title>
+  <link rel="stylesheet" href="./css/estilos.css">
+  <link rel="stylesheet" href="./css/gallery.css">
+  <script type="module" src="./js/gallery.js"></script>
+</head>
+<body>
+  <main class="gallery">
+    <header class="gallery-nav">
+      <a id="gallery-back" href="./index.html">‹ Inicio</a>
+      <span>Denham School · 2026</span>
+    </header>
+    <header class="gallery-title" aria-labelledby="gallery-heading">
+      <p class="gallery-label">Smart Gallery</p>
+      <h1 id="gallery-heading">Nuestra galería</h1>
+      <p id="gallery-demo" hidden>Demostración local</p>
+      <p id="gallery-count" hidden></p>
+    </header>
+    <div class="gallery-share-row">
+      <a id="gallery-share" href="./index.html" hidden>＋ Compartir recuerdos</a>
+    </div>
+    <p id="gallery-status" role="status">Galería no disponible</p>
+    <button id="gallery-retry" type="button" hidden>Reintentar</button>
+    <div class="gallery-tools" id="gallery-tools" hidden>
+      <div class="gallery-filters" role="group" aria-label="Tipo de recuerdo">
+        <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="photo" aria-pressed="false">Fotos</button>
+        <button type="button" data-filter="video" aria-pressed="false">Videos</button>
+      </div>
+      <button id="gallery-new" type="button" hidden></button>
+      <p class="solo-lectores" id="gallery-announcement" role="status"></p>
+    </div>
+    <ul id="gallery-grid" aria-label="Recuerdos"></ul>
+    <button id="gallery-more" type="button" hidden>Ver más recuerdos</button>
+  </main>
+  <dialog class="gallery-viewer" aria-label="Visor de recuerdos">
+    <div class="viewer-bar">
+      <button id="viewer-close" type="button" aria-label="Cerrar visor" autofocus>×</button>
+      <span id="viewer-position" aria-live="polite"></span>
+      <button id="viewer-zoom" type="button" aria-pressed="false" hidden>Ampliar</button>
+    </div>
+    <div id="viewer-stage" class="viewer-stage"></div>
+    <div class="viewer-controls">
+      <button id="viewer-prev" type="button" aria-label="Recuerdo anterior">‹</button>
+      <button id="viewer-next" type="button" aria-label="Recuerdo siguiente">›</button>
+    </div>
+  </dialog>
+</body>
+</html>

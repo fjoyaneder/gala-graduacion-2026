@@ -1,0 +1,127 @@
+.gallery {
+  width: min(calc(100% - 2rem), 90rem);
+  padding-block: 0 max(1rem, env(safe-area-inset-bottom));
+}
+.gallery-nav, .gallery-tools, .viewer-bar, .viewer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.gallery-nav {
+  color: var(--secundario);
+  padding-block-start: max(.5rem, env(safe-area-inset-top));
+  border-bottom: 1px solid var(--borde);
+  font-size: .875rem;
+}
+.gallery-nav a, .gallery button, .gallery-share-row a, .gallery-viewer button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--texto);
+  font: inherit;
+}
+.gallery-nav a, .gallery-share-row a { text-decoration: none; }
+.gallery button, .gallery-viewer button {
+  border: 1px solid var(--borde);
+  border-radius: .6rem;
+  background: var(--tarjeta);
+  padding: .35rem .7rem;
+  cursor: pointer;
+}
+.gallery button:disabled, .gallery-viewer button:disabled { opacity: .45; cursor: default; }
+.gallery :focus-visible, .gallery-viewer :focus-visible {
+  outline: 2px solid var(--dorado-luminoso);
+  outline-offset: 2px;
+}
+.gallery-title { padding: clamp(.75rem, 3vw, 1.5rem) 0; }
+.gallery-title h1 { font-size: clamp(2.5rem, 8vw, 4.25rem); }
+.gallery-title p, .gallery-tools p { margin: 0; }
+.gallery-label {
+  color: var(--dorado);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+#gallery-demo, #gallery-count, #gallery-status { color: var(--secundario); font-size: .875rem; }
+.gallery-tools { flex-wrap: wrap; margin-block-end: .75rem; }
+.gallery-filters { display: flex; gap: .25rem; }
+.gallery-filters button[aria-pressed="true"] {
+  border-color: var(--dorado);
+  color: var(--dorado-luminoso);
+}
+#gallery-grid {
+  --columns: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-auto-rows: 4px;
+  column-gap: .6rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#gallery-grid li { min-width: 0; padding-block-end: .5rem; }
+.gallery #gallery-grid button, .gallery-skeleton {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: .5rem;
+  padding: 0;
+  overflow: hidden;
+  background: var(--tarjeta);
+}
+#gallery-grid img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gallery-play {
+  position: absolute;
+  inset: auto .35rem .35rem auto;
+  border-radius: .35rem;
+  padding: .15rem .4rem;
+  color: #fff;
+  background: #000c;
+  font-size: .8125rem;
+}
+#gallery-more { margin-block: .5rem; }
+.gallery-share-row:has(a:not([hidden])) { margin-block-end: .75rem; }
+.gallery-share-row a {
+  border: 1px solid var(--dorado);
+  border-radius: .6rem;
+  padding-inline: .8rem;
+  color: var(--dorado-luminoso);
+}
+.gallery-viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: #080809;
+  color: var(--texto);
+  padding: max(.5rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right))
+    max(.5rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left));
+}
+.gallery-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .5rem; }
+.gallery-viewer::backdrop { background: #080809; }
+.viewer-controls { justify-content: center; }
+.viewer-controls button, #viewer-close { font-size: 1.5rem; }
+.viewer-stage { display: grid; place-items: center; overflow: auto; }
+.viewer-stage img, .viewer-stage video { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.viewer-stage img { touch-action: pan-y pinch-zoom; }
+.viewer-stage.is-zoomed { display: block; }
+.viewer-stage.is-zoomed img { max-width: none; max-height: none; width: 175%; }
+.viewer-stage p { text-align: center; color: var(--secundario); }
+@media (min-width: 43rem) { #gallery-grid { --columns: 3; } }
+@media (min-width: 62rem) { #gallery-grid { --columns: 4; } }
+@media (min-width: 90rem) { #gallery-grid { --columns: 5; } }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery button, .gallery-share-row a { transition: background-color 160ms, border-color 160ms; }
+}
+@media (hover: hover) {
+  .gallery button:not(:disabled):hover, .gallery-share-row a:hover { background: #30271d; }
+}
+.viewer-open { overflow: hidden; }
