@@ -1,4 +1,8 @@
 .recuerdos {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: clamp(1.75rem, 5vw, 2rem) 1rem;
   margin-block-start: 1rem;
   text-align: center;
   background: radial-gradient(ellipse at top, #2b231b, transparent 75%), var(--tarjeta);
@@ -7,7 +11,7 @@
 .recuerdos-icono { color: var(--dorado); }
 
 .recuerdos .recuerdos-etiqueta {
-  margin: .3rem 0 .4rem;
+  margin: 0;
   color: var(--dorado);
   font-size: .75rem;
   font-weight: 600;
@@ -20,9 +24,9 @@
   font-size: clamp(1.7rem, 7vw, 2.6rem);
 }
 
-.recuerdos > p { margin: .55rem auto .9rem; max-width: 37ch; }
+.recuerdos > p { margin: 0; max-width: 37ch; }
+#recuerdos-servicio:empty { display: none; }
 .recuerdos-nota { color: var(--secundario); font-size: .875rem; }
-.recuerdos .recuerdos-cierre { color: var(--dorado-luminoso); font-size: .875rem; margin-bottom: 0; }
 
 .recuerdos-primario, #recuerdos-dialogo button, .recuerdos-selector {
   display: inline-flex;
@@ -48,7 +52,7 @@
   background: linear-gradient(135deg, var(--dorado-luminoso), var(--dorado));
 }
 
-.recuerdos .recuerdos-primario { width: min(100%, 22rem); }
+.recuerdos .recuerdos-primario { width: min(100%, 22rem); margin-block-start: .375rem; }
 
 .recuerdos-primario:focus-visible, #recuerdos-dialogo button:focus-visible,
 .recuerdos-selector:focus-within {
@@ -97,13 +101,6 @@
 #recuerdos-dialogo progress { display: block; width: 100%; accent-color: var(--dorado); }
 #recuerdos-validacion { color: var(--dorado-luminoso); }
 #recuerdos-validacion:empty { margin: 0; }
-
-@media (width < 42rem) {
-  .recuerdos .recuerdos-etiqueta {
-    max-width: none;
-    text-align: center;
-  }
-}
 
 @media (min-width: 42rem) {
   #recuerdos-dialogo { width: min(36rem, calc(100% - 2rem)); margin: auto; border-radius: 1rem; }

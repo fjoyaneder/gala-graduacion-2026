@@ -245,16 +245,14 @@ async function startMemories({ nativeProvider } = {}) {
       const link = element("enlace");
       link.href = provider.url;
       link.rel = "noreferrer";
-      service.textContent = "Se abrirá el formulario externo de recepción de archivos.";
       link.hidden = false;
     } else if (provider && typeof element("dialogo").showModal === "function") {
       configureUploads(provider, config.uploads);
-      if (provider.mode === "demo") service.textContent = "Simulación local de la carga de archivos.";
     } else {
       throw new Error("Recepción no disponible");
     }
   } catch {
-    service.textContent = "La recepción de recuerdos aún no está disponible. Puedes consultar tu mesa desde esta página.";
+    service.textContent = "La recepción de recuerdos no está disponible.";
   }
   section.hidden = false;
 }
