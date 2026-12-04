@@ -99,7 +99,10 @@
 #recuerdos-validacion:empty { margin: 0; }
 
 @media (width < 42rem) {
-  .recuerdos .recuerdos-etiqueta { text-align: left; }
+  .recuerdos .recuerdos-etiqueta {
+    max-width: none;
+    text-align: center;
+  }
 }
 
 @media (min-width: 42rem) {
